@@ -1,0 +1,125 @@
+    1  lsblk
+    2  nmcli connection show
+    3  sudo nmcli connection modify enp0s3 ipv4.addresses 192.168.1.100/24
+    4  sudo poweroff
+    5  sudo nmcli connection modify enp0s3 ipv4,adresses 192.168.1.100/24
+    6  sudo nmcli connection modify enp0s3 ipv4.adresses 192.168.1.100/24
+    7   sudo nmcli connection modify enp0s3 ipv4.addresses 192.168.1.100/24
+    8  sudo nmcli connection modify enp0s3 ipv4.gateway 192.168.1.1
+    9  sudo nmcli connection modify enp0s3 ipv4.dns 8.8.8.8
+   10  sudo nmcli connection modify enp0s3 ipv4.method manual
+   11  subo nmcli connection down enp0s3
+   12  sudo nmcli connection down enp0s3
+   13  sudo nmcli connection up enp0s3
+   14  sudo hostnamectl set-hostname mephi-2026.domain.local
+   15  ip addr show enp0s3
+   16  ip route
+   17  hostnamectl
+   18  ping -c 4 8.8.8.8
+   19  ping -c 4 192.168.1.1
+   20  ping -c 4 8.8.8.8>/tmp/network_check.txt
+   21  ping -c 4 192.168.1.1 >> /tmp/network_check.txt
+   22  cat /tmp/network_check.txt
+   23  systemctl status ssh
+   24   sudo dnf makecache
+   25  sudo dnf install -y nginx tcpdump libcap-ng-utils
+   26  nginx -v
+   27  tcpdump --version
+   28  getcap -v
+   29  cd /tmp
+   30  sudo dnf download tcpdump
+   31  ls -l/tmp/tcpdump*.rpm
+   32  ls -l /tmp/tcpdump*.rpm
+   33  sudo rpm -Uvh /tmp/tcpdump-4.99.6-2.fc43.x86_64.rmp
+   34  sudo rpm -Uvh /tmp/tcpdump-4.99.6-2.fc43.x86_64.rpm
+   35  tcpdump --version
+   36  ls -l /tmp/tcpdump*.rpm
+   37  cd ~
+   38  cp /tmp/tcpdumb-4.99.6-2.fc43.x86_64.rpm ~/tcpdumb.rpm
+   39  cp /tmp/tcpdump-4.99.6-2.fc43.x86_64.rpm ~/tcpdumb.rpm
+   40  ls -l ~/tcpdump.rpm
+   41  cp /tmp/tcpdump-4.99.6-2.fc43.x86_64.rpm ~/tcpdumb.rpm
+   42  ls -l ~/tcpdump.rpm
+   43  cp /tmp/tcpdump-4.99.6-2.fc43.x86_64.rpm ~/tcpdump.rpm
+   44  ls -l ~/tcpdump.rpm
+   45  lsblk
+   46  sudo fdisk /dev/sdb
+   47  lsblk
+   48  sudo mkfs.ext4 -L MEOHI_DATA /dev/sdb1
+   49  sudo mkdir -p /data/mephi-web
+   50  echo 'LABEL=MEPHI_DATA /data/mephi-web ext4 defaults 0 2' | sudo tee -a /etc/fstab
+   51  sudo mount -a
+   52  df -h /data/mephi-web
+   53  lsblk -f
+   54  cat /etc/fstab
+   55  sudo systemctl daemon-reload
+   56  sudo mount -a
+   57  sudo e2label /dev/sdb1 MEPHI_DATA
+   58  sudo blkid /dev/sdb1
+   59  sudo mount -a
+   60  df -h /data/mephi-web
+   61  lsblk -f
+   62  sudo systemctl enable --now nginx
+   63  systemctl status nginx
+   64  journalctl -u nginx --since "5 minutes ago" > /tmp/nginx_recent_logs.txt
+   65  cat /tmp/nginx_recent_logs.txt
+   66  sudo groupadd mephi-devs
+   67  sudo useradd -m -G mephi-devs mephi-admin
+   68  sudo passwd mephi-admin
+   69  sudo chown mephi-admin:mephi-devs /data/mephi-web
+   70  sudo chmod 2775 /data/mephi-web
+   71  ls -ld /data/mephi-web
+   72  id mephi-admin
+   73  getenr group mephi-devs
+   74  getnet group mephi-devs
+   75  getent group mephi-devs
+   76  Enforcing
+   77  getenforce
+   78  which semenage
+   79  which semanage
+   80  sudo semanage fcontext -a -t httpd_sys_content_t "/data/mephi-web(/.)?"
+   81  sudo restorecon -Rv /data/mephi-web
+   82  ls -Zd /data/mephi-web
+   83  which tcpdump
+   84  sudo chmod u-s /usr/sbin/tcpdump 
+   85  getcap /usr/sbin/tcpdump 
+   86  sudo chmod u-s /usr/sbin/tcpdump 
+   87  getcap /usr/sbin/tcpdump 
+   88  sudo chmod u-s /usr/bin/tcpdump 
+   89  getcap /usr/bin/tcpdump 
+   90  sudo setcap cap_net_raw, cap_net_admin+ep /usr/bin/tcpdump 
+   91  sudo setcap cap_net_raw,cap_net_admin+ep /usr/bin/tcpdump 
+   92  getcap /usr/bin/tcpdump 
+   93  sudo -u mephi-admin tcpdump  --help
+   94  echo root | sudo tee /etc/ssh/denied_users
+   95  sudo chmod 600 /etc/ssh/denied_users 
+   96  sudo cat /etc/ssh/denied_users 
+   97  sudo cp /etc/pam.d/login /etc/pam.d/login.bak
+   98  sudo cp /etc/pam.d/sshd /etc/pam.d/sshd.bak
+   99  sudo sed -i '1i auth required pam_listfile.so item=user sense=deny file=/etc/ssh/denied_users onerr=succeed' /etc/pam.d/login
+  100  sudo sed -i '1i auth required pam_listfile.so item=user sense=deny file=/etc/ssh/denied_users onerr=succeed' /etc/pam.d/sshd
+  101  echo 'PermitRootLogin no' |sudo tee /etc/ssh/sshd_config.d/99-disable-root-login.conf
+  102  sudo systemctl restart sshd
+  103  head -n 3 /etc/pam.d/login
+  104  head -n 3 /etc/pam.d/sshd
+  105  cat /etc/ssh/sshd_config.d/99-disable-root-login.conf
+  106  sudo cat /etc/ssh/sshd_config.d/99-disable-root-login.conf
+  107  systemctl status sshd
+  108  echo 'Hello fron student: 255909' | sudo -u mephi-admin tee /data/mephi-web/index.html
+  109  cat /data/mephi-web/index.html
+  110  ls -l /data/mephi-web/index.html
+  111  sudo nano /etc/nginx/nginx.conf
+  112  sudo dnf install -y nano
+  113  sudo nano /etc/nginx/nginx.conf
+  114  grep 'root' /etc/nginx/nginx.conf
+  115  sudo nginx -t
+  116  sudo firewall-cmd --add-service=http --permanent
+  117  sudo firewall-cmd --reload
+  118  curl http://localhost
+  119  sudo sed -i 's|/usr/share/nginx/html|/data/mephi-web|g' /etc/nginx/nginx.conf
+  120  sudo nginx -t
+  121  sudo systemctl restart nginx
+  122  curl http://localhost
+  123  curl http://192.168.1.100
+  124  curl -s http://192.168.1.100 > ~curl_output.txt
+  125  history > ~/project_history.txt
